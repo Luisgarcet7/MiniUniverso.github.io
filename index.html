@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Universo Interactivo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Canvas de fondo -->
+<canvas id="stars"></canvas>
+
+<!-- Botón para activar sonido -->
+<button id="enableSound" class="sound-btn">🔊 Activar Sonidos</button>
+
+<!-- Sonidos -->
+<audio id="openSound" src="open.mp3"></audio>
+<audio id="clickSound" src="click.mp3"></audio>
+
+<!-- Universo -->
+<div id="universe">
+    <div id="sidebar">
+        <button onclick="openWindow('notes')">📝</button>
+        <button onclick="openWindow('calculator')">🧮</button>
+        <button onclick="openWindow('chat')">💬</button>
+        <button onclick="openWindow('agenda')">📅</button>
+        <button onclick="openWindow('game')">🎮</button>
+    </div>
+
+    <!-- Ventanas -->
+    <div class="window" id="notes">
+        <div class="titlebar">📝 Notas <span class="close" onclick="closeWindow('notes')">✖</span></div>
+        <textarea id="notesContent" placeholder="Escribe tus notas..."></textarea>
+    </div>
+
+<div class="window" id="calculator">
+    <div class="titlebar">🧮 Calculadora <span class="close" onclick="closeWindow('calculator')">✖</span></div>
+    <input type="text" id="calcDisplay" disabled>
+    <div id="calcButtons">
+        <button onclick="calcPress('7')">7</button>
+        <button onclick="calcPress('8')">8</button>
+        <button onclick="calcPress('9')">9</button>
+        <button onclick="calcPress('/')">/</button>
+        <button onclick="calcPress('4')">4</button>
+        <button onclick="calcPress('5')">5</button>
+        <button onclick="calcPress('6')">6</button>
+        <button onclick="calcPress('*')">*</button>
+        <button onclick="calcPress('1')">1</button>
+        <button onclick="calcPress('2')">2</button>
+        <button onclick="calcPress('3')">3</button>
+        <button onclick="calcPress('-')">-</button>
+        <button onclick="calcPress('0')">0</button>
+        <button onclick="calcPress('.')">.</button>
+        <button onclick="calcPress('=')">=</button>
+        <button onclick="calcPress('+')">+</button>
+        <button onclick="calcPress('C')">C</button>
+    </div>
+</div>
+
+    <div class="window" id="chat">
+        <div class="titlebar">💬 Chat <span class="close" onclick="closeWindow('chat')">✖</span></div>
+        <div id="chatMessages"></div>
+        <input type="text" id="chatInput" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">Enviar</button>
+    </div>
+
+    <div class="window" id="agenda">
+        <div class="titlebar">📅 Agenda <span class="close" onclick="closeWindow('agenda')">✖</span></div>
+        <input type="text" id="agendaInput" placeholder="Nuevo recordatorio...">
+        <button onclick="addReminder()">Agregar</button>
+        <ul id="agendaList"></ul>
+    </div>
+
+    <div class="window" id="game">
+        <div class="titlebar">🎮 Mini Juego <span class="close" onclick="closeWindow('game')">✖</span></div>
+        <p>Haz clic en el círculo para ganar puntos</p>
+        <div id="gameArea">
+            <div id="circle"></div>
+        </div>
+        <p>Puntos: <span id="score">0</span></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
